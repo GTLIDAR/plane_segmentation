@@ -37,7 +37,7 @@ void createNoise(size_t row, size_t col) {
                noiseGauss * gauss01;
 }
 
-void callback(const grid_map_msgs::msg::GridMap::ConstSharedPtr& message) {
+void callback(const grid_map_msgs::msg::GridMap::ConstSharedPtr message) {
   grid_map::GridMap messageMap;
   grid_map::GridMapRosConverter::fromMessage(*message, messageMap);
 

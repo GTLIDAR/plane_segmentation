@@ -16,7 +16,7 @@ std::string elevationMapTopic;
 std::string elevationLayer;
 std::string imageName;
 
-void callback(const grid_map_msgs::msg::GridMap::ConstSharedPtr& message) {
+void callback(const grid_map_msgs::msg::GridMap::ConstSharedPtr message) {
   grid_map::GridMap messageMap;
   grid_map::GridMapRosConverter::fromMessage(*message, messageMap);
 

@@ -235,13 +235,13 @@ bool ConvexPlaneExtractionROS::loadParameters() {
 }
 
 void ConvexPlaneExtractionROS::callback(
-    const grid_map_msgs::msg::GridMap& message) {
+    const grid_map_msgs::msg::GridMap::SharedPtr message) {
   callbackTimer_.startTimer();
 
   // Convert message to map.
   grid_map::GridMap messageMap;
   std::vector<std::string> layers{elevationLayer_};
-  grid_map::GridMapRosConverter::fromMessage(message, messageMap, layers, false,
+  grid_map::GridMapRosConverter::fromMessage(*message, messageMap, layers, false,
                                              false);
   if (!containsFiniteValue(messageMap.get(elevationLayer_))) {
     RCLCPP_WARN(node_->get_logger(),
@@ -256,7 +256,7 @@ void ConvexPlaneExtractionROS::callback(
     rclcpp::Time timeStamp =
         rclcpp::Time(0);  // Use Time(0) to get the latest transform.
     if (tfBuffer_.canTransform(targetFrameId_, messageMap.getFrameId(),
-                               timeStamp, rclcpp::Duration::from_nanoseconds(0),
+                               timeStamp, rclcpp::Duration::from_seconds(0),
                                &errorMsg)) {
       const auto transform =
           getTransformToTargetFrame(messageMap.getFrameId(), timeStamp);

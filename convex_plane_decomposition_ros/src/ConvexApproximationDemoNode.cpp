@@ -22,7 +22,7 @@ std::mutex terrainMutex;
 std::unique_ptr<convex_plane_decomposition::PlanarTerrain> planarTerrainPtr;
 
 void callback(
-    const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr&
+    const convex_plane_decomposition_msgs::msg::PlanarTerrain::ConstSharedPtr
         msg) {
   std::unique_ptr<convex_plane_decomposition::PlanarTerrain> newTerrain(
       new convex_plane_decomposition::PlanarTerrain(

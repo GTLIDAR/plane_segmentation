@@ -34,7 +34,7 @@ class ConvexPlaneExtractionROS {
    * Callback method for the incoming grid map message.
    * @param message the incoming message.
    */
-  void callback(const grid_map_msgs::msg::GridMap& message);
+  void callback(const grid_map_msgs::msg::GridMap::SharedPtr message);
 
   Eigen::Isometry3d getTransformToTargetFrame(const std::string& sourceFrame,
                                               const rclcpp::Time& time);

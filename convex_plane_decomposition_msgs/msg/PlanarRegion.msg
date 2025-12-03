@@ -5,3 +5,5 @@ BoundingBox2d bbox2d
 PolygonWithHoles2d boundary
 
 PolygonWithHoles2d[] insets
+
+std_msgs/ColorRGBA color

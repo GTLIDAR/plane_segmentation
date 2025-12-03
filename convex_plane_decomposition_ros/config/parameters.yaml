@@ -1,4 +1,4 @@
-convex_plane_decomposition_ros_node:
+ocs2_anymal_loopshaping_mpc_perceptive_demo:
   ros__parameters:
     preprocessing:
       resolution: 0.04    # Resampling resolution, set negative to skip, requires inpainting to be used

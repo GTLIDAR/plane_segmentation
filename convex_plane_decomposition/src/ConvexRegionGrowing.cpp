@@ -158,6 +158,8 @@ CgalPolygon2d growConvexPolygonInsideShape_impl(const T& parentShape, CgalPoint2
 
   if (radius == 0.0) {
     std::cerr << "[growConvexPolygonInsideShape] Zero initial radius. Provide a point with a non-zero offset to the boundary.\n";
+    std::cerr << "Center: " << centerCopy.x() << ", " << centerCopy.y() << "\n";
+    std::cerr << parentShape << "\n";
     return growthShape;
   }
 

@@ -23,7 +23,10 @@ namespace {
  */
 PlanarTerrainProjection getBestPlanarRegionAtPositionInWorldNaive(const Eigen::Vector3d& positionInWorld,
                                                                   const std::vector<PlanarRegion>& planarRegions,
-                                                                  const std::function<double(const Eigen::Vector3d&)>& penaltyFunction) {
+                                                                  const std::function<double(const Eigen::Vector3d&)>& penaltyFunction) 
+{
+  std::cout << "[getBestPlanarRegionAtPositionInWorldNaive] Querying position: " << positionInWorld.transpose() << std::endl;
+
   // Do full project per region first
   std::vector<PlanarTerrainProjection> individualProjections;
   std::for_each(planarRegions.begin(), planarRegions.end(), [&](const PlanarRegion& planarRegion) {
@@ -38,9 +41,14 @@ PlanarTerrainProjection getBestPlanarRegionAtPositionInWorldNaive(const Eigen::V
     individualProjections.push_back(projection);
   });
 
-  // Find the minimum cost projection
-  return *std::min_element(individualProjections.begin(), individualProjections.end(),
+  auto minIt = std::min_element(individualProjections.begin(), individualProjections.end(),
                            [](const PlanarTerrainProjection& lhs, const PlanarTerrainProjection& rhs) { return lhs.cost < rhs.cost; });
+  int index = std::distance(individualProjections.begin(), minIt);
+
+  std::cout << "            Selected region index: " << index << std::endl;
+
+  // Find the minimum cost projection
+  return *minIt;
 }
 }  // namespace
 
